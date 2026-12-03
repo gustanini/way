@@ -3,58 +3,191 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Northstar Internal Archive</title>
+<title>Project NIGHTJAR - Northstar Archive</title>
 <style>
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: #ffffff; color: #1b1b1b; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; font-size: 15px; line-height: 1.6; }
-  .page { max-width: 820px; margin: 0 auto; padding: 48px 24px 24px; }
-  .top { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid #e3e3e3; color: #666666; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
-  .brand { color: #111111; font-weight: 700; }
-  .brand span { color: #888888; font-weight: 400; }
-  .status strong { color: #111111; font-weight: 600; }
-  .hero { padding: 54px 0 38px; border-bottom: 1px solid #eeeeee; }
-  h1 { margin: 0 0 12px; font-size: 34px; line-height: 1.2; letter-spacing: -0.02em; }
-  .lead { margin: 0; max-width: 600px; color: #444444; font-size: 16px; }
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 32px 0; background: #e8e8e8; border: 1px solid #e8e8e8; }
-  .cell { background: #ffffff; padding: 16px; }
-  .label { display: block; margin-bottom: 5px; color: #888888; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
-  .value { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 13px; color: #222222; }
-  .note { margin: 30px 0 90px; padding: 16px 18px; border: 1px solid #e1e1e1; background: #fcfcfc; color: #555555; font-size: 13px; }
-  footer { display: flex; justify-content: space-between; gap: 24px; padding-top: 16px; border-top: 1px solid #e3e3e3; color: #888888; font-size: 11px; }
-  footer .flag { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; color: #555555; text-align: right; word-break: break-all; }
-  @media (max-width: 640px) {
-    .grid { grid-template-columns: 1fr; }
-    footer { flex-direction: column; }
-    footer .flag { text-align: left; }
+  html, body { margin: 0; padding: 0; background: #f4f4f4; color: #222222; }
+  body { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.45; }
+  a { color: #333333; text-decoration: underline; }
+  a:hover { color: #000000; }
+  .masthead { background: #ffffff; border-bottom: 1px solid #c9c9c9; }
+  .masthead-inner { width: 1000px; margin: 0 auto; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo { width: 34px; height: 34px; border: 2px solid #333333; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; letter-spacing: -1px; }
+  .brand h1 { margin: 0; font-size: 15px; letter-spacing: 1px; }
+  .brand small { display: block; margin-top: 1px; color: #666666; font-size: 10px; font-weight: normal; letter-spacing: 0.5px; }
+  .masthead-right { display: flex; align-items: center; gap: 14px; color: #555555; font-size: 11px; }
+  .search { display: flex; }
+  .search input { width: 180px; padding: 4px 6px; background: #ffffff; border: 1px solid #aaaaaa; border-right: 0; font: 11px Verdana, Arial, sans-serif; }
+  .search button { padding: 4px 8px; background: #eeeeee; border: 1px solid #aaaaaa; font: 11px Verdana, Arial, sans-serif; cursor: pointer; }
+  .topnav { background: #efefef; border-bottom: 1px solid #c9c9c9; }
+  .topnav-inner { width: 1000px; margin: 0 auto; padding: 0 18px; display: flex; gap: 2px; }
+  .topnav a { display: block; padding: 7px 12px; color: #333333; text-decoration: none; font-size: 11px; border: 1px solid transparent; border-bottom: 0; }
+  .topnav a.active { margin-bottom: -1px; background: #ffffff; border-color: #c9c9c9; color: #000000; font-weight: bold; }
+  .topnav a:hover { background: #f8f8f8; }
+  .crumbs { width: 1000px; margin: 0 auto; padding: 10px 18px 0; color: #666666; font-size: 10px; }
+  .crumbs a { color: #555555; }
+  .layout { width: 1000px; margin: 0 auto; padding: 10px 18px 24px; display: flex; gap: 18px; align-items: flex-start; }
+  .sidebar { width: 210px; flex: 0 0 210px; }
+  .box { margin-bottom: 12px; background: #ffffff; border: 1px solid #c9c9c9; }
+  .box h2 { margin: 0; padding: 7px 9px; background: #efefef; border-bottom: 1px solid #d5d5d5; font-size: 11px; letter-spacing: 0.4px; }
+  .box-body { padding: 8px 9px; }
+  .box ul { margin: 0; padding: 0 0 0 14px; }
+  .box li { margin: 4px 0; }
+  .notice { padding: 10px; background: #ffffff; border: 1px solid #c9c9c9; color: #444444; font-size: 11px; }
+  .notice strong { display: block; margin-bottom: 4px; color: #222222; font-size: 11px; }
+  .main { flex: 1 1 auto; min-width: 0; background: #ffffff; border: 1px solid #c9c9c9; }
+  .main-head { padding: 14px 18px 12px; border-bottom: 1px solid #dddddd; }
+  .main-head h2 { margin: 0 0 4px; font-size: 18px; font-weight: bold; letter-spacing: -0.2px; }
+  .main-head p { margin: 0; color: #555555; font-size: 11px; }
+  .main-body { padding: 14px 18px 18px; }
+  .meta { width: 100%; margin: 0 0 14px; border-collapse: collapse; font-size: 11px; }
+  .meta th, .meta td { padding: 5px 7px; border: 1px solid #dddddd; text-align: left; vertical-align: top; }
+  .meta th { width: 110px; background: #f7f7f7; color: #555555; font-weight: bold; }
+  .section-title { margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #dddddd; font-size: 12px; letter-spacing: 0.3px; }
+  .doc-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .doc-table th, .doc-table td { padding: 6px 7px; border: 1px solid #dddddd; text-align: left; vertical-align: top; }
+  .doc-table th { background: #f2f2f2; color: #444444; font-weight: bold; }
+  .doc-table tr:nth-child(even) td { background: #fcfcfc; }
+  .status { color: #444444; font-size: 10px; white-space: nowrap; }
+  .small { color: #666666; font-size: 10px; }
+  .callout { margin: 14px 0; padding: 9px 10px; background: #f7f7f7; border-left: 3px solid #999999; color: #444444; font-size: 11px; }
+  .footer { width: 1000px; margin: 0 auto; padding: 14px 18px 26px; color: #666666; font-size: 10px; }
+  .footer-top { display: flex; justify-content: space-between; gap: 16px; padding-top: 8px; border-top: 1px solid #c9c9c9; }
+  .footer-links a { margin-right: 10px; }
+  .checksum { font-family: Consolas, "Courier New", monospace; color: #444444; }
+  @media (max-width: 1040px) {
+    .masthead-inner, .topnav-inner, .crumbs, .layout, .footer { width: auto; }
+  }
+  @media (max-width: 760px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; flex: auto; }
+    .masthead-right .search { display: none; }
+    .topnav-inner { overflow-x: auto; }
   }
 </style>
 </head>
 <body>
-<main class="page">
-  <div class="top">
-    <div class="brand">NORTHSTAR <span>// INTERNAL</span></div>
-    <div class="status">System status: <strong>Online</strong></div>
+  <div class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <div class="logo">N</div>
+        <h1>NORTHSTAR <small>Internal Systems Group</small></h1>
+      </div>
+      <div class="masthead-right">
+        <span>Signed in as: <strong>guest</strong></span>
+        <span>|</span>
+        <a href="#">Staff login</a>
+        <form class="search" action="#" method="get">
+          <input type="text" name="q" placeholder="Search archive" aria-label="Search archive">
+          <button type="submit">Search</button>
+        </form>
+      </div>
+    </div>
   </div>
 
-  <section class="hero">
-    <h1>Staff Archive</h1>
-    <p class="lead">Welcome to the internal archive for <strong>Project NIGHTJAR</strong>. Access is limited to operations staff. Do not mirror this page.</p>
-  </section>
-
-  <div class="grid">
-    <div class="cell"><span class="label">Build</span><span class="value">2.4.1</span></div>
-    <div class="cell"><span class="label">Last sync</span><span class="value">2026-11-28 23:41 UTC</span></div>
-    <div class="cell"><span class="label">Access</span><span class="value">internal</span></div>
+  <div class="topnav">
+    <div class="topnav-inner">
+      <a href="#">Home</a>
+      <a href="#" class="active">Archive</a>
+      <a href="#">Policies</a>
+      <a href="#">Directory</a>
+      <a href="#">Change log</a>
+      <a href="#">Support</a>
+    </div>
   </div>
 
-  <div class="note">This page is maintained by the Northstar operations team. If something looks out of place, report it before the next press cycle.</div>
+  <div class="crumbs">Home &gt; Archive &gt; Project NIGHTJAR</div>
 
-  <footer>
-    <span>&copy; 2026 Northstar &middot; build 2.4.1</span>
-    <span class="flag">checksum: kcse{bu1ld_2_4_1_h4d_th3_s3cr3t}</span>
-  </footer>
-</main>
+  <div class="layout">
+    <div class="sidebar">
+      <div class="box">
+        <h2>Archive sections</h2>
+        <div class="box-body">
+          <ul>
+            <li><a href="#">Project files</a></li>
+            <li><a href="#">Meeting notes</a></li>
+            <li><a href="#">Retired builds</a></li>
+            <li><a href="#">Retention schedule</a></li>
+            <li><a href="#">Access requests</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="box">
+        <h2>Collection status</h2>
+        <div class="box-body small">
+          <div>Collection: NS-AR-0417</div>
+          <div>Owner: Operations</div>
+          <div>Review: 28 Nov 2026</div>
+          <div>Next review: 28 May 2027</div>
+        </div>
+      </div>
+      <div class="notice">
+        <strong>Reminder</strong>
+        Archive copies are read-only. Do not download or mirror documents outside the approved retention schedule.
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="main-head">
+        <h2>Project NIGHTJAR - Document Archive</h2>
+        <p>Internal collection NS-AR-0417 &middot; maintained by Operations &middot; last reviewed 2 December 2026</p>
+      </div>
+
+      <div class="main-body">
+        <table class="meta">
+          <tr><th>Collection ID</th><td>NS-AR-0417</td><th>Classification</th><td>Internal</td></tr>
+          <tr><th>Owner</th><td>Operations / Archive desk</td><th>Retention</th><td>7 years after closure</td></tr>
+          <tr><th>Source system</th><td>archive-node-03</td><th>Last sync</th><td>28 Nov 2026 23:41 UTC</td></tr>
+        </table>
+
+        <p>This collection contains working documents, meeting notes and retired build records for Project NIGHTJAR. Documents are retained for audit purposes and are not to be copied outside the internal network. Requests for access should be raised through the archive desk.</p>
+
+        <div class="section-title">Documents in this collection</div>
+        <table class="doc-table">
+          <thead>
+            <tr><th>Document</th><th>Reference</th><th>Owner</th><th>Updated</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>NIGHTJAR project brief</td><td>NS-NJ-001</td><td>R. Mercer</td><td>2026-11-04</td><td class="status">Current</td></tr>
+            <tr><td>Operations handover notes</td><td>NS-NJ-014</td><td>J. Okafor</td><td>2026-11-12</td><td class="status">Current</td></tr>
+            <tr><td>Press handling checklist</td><td>NS-NJ-021</td><td>Communications</td><td>2026-11-18</td><td class="status">Current</td></tr>
+            <tr><td>Retired build 2.4.0 - release notes</td><td>NS-NJ-030</td><td>Build desk</td><td>2026-10-29</td><td class="status">Superseded</td></tr>
+            <tr><td>Retired build 2.4.1 - release notes</td><td>NS-NJ-031</td><td>Build desk</td><td>2026-11-28</td><td class="status">Retired</td></tr>
+            <tr><td>Access review - Q4</td><td>NS-NJ-044</td><td>Security</td><td>2026-11-25</td><td class="status">Restricted</td></tr>
+            <tr><td>Retention schedule - internal systems</td><td>NS-POL-007</td><td>Records</td><td>2026-09-30</td><td class="status">Current</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout"><strong>Note:</strong> Retired build records are kept for audit only. The current production build is 2.4.2. Build 2.4.1 was removed from the release channel on 28 November 2026.</div>
+
+        <div class="section-title">Recent changes</div>
+        <table class="doc-table">
+          <thead>
+            <tr><th>Date</th><th>Change</th><th>By</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2026-12-02</td><td>Archive index rebuilt; footer checksum cleared; legacy value not migrated.</td><td>archive-node-03</td></tr>
+            <tr><td>2026-11-28</td><td>Build 2.4.1 marked retired; release channel moved to 2.4.2.</td><td>Build desk</td></tr>
+            <tr><td>2026-11-18</td><td>Press handling checklist updated.</td><td>Communications</td></tr>
+          </tbody>
+        </table>
+
+        <p class="small">If a document is missing or a link is broken, contact the archive desk at archive@northstar.internal. Do not open a ticket with the service desk for archive issues.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-top">
+      <div class="footer-links"><a href="#">Acceptable use</a><a href="#">Records retention</a><a href="#">Contact archive team</a></div>
+      <div>Page generated by archive-node-03 &middot; 2026-12-03 00:12 UTC</div>
+    </div>
+    <div class="footer-top" style="border-top: 0; padding-top: 6px;">
+      <div>&copy; 2026 Northstar Holdings - Internal Systems Group</div>
+      <div class="checksum">Build 2.4.2 &middot; checksum: -</div>
+    </div>
+  </div>
 </body>
 </html>
